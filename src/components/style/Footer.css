@@ -9,6 +9,23 @@
   margin: 1rem;
   color: #e4d5b8;
 }
+.sub-footer li a {
+  color: inherit;
+  text-decoration: none;
+}
+.sub-footer li a:hover {
+  text-decoration: underline;
+}
+.copyright {
+  padding: 0.5rem 5rem;
+  color: gray;
+}
+.mail-success {
+  color: #492710;
+  margin: 0;
+  min-height: 1.2em;
+  text-align: center;
+}
 .mail-form {
   padding: 3rem;
   background-color: #fff8f2;
@@ -28,6 +45,7 @@
   border: none;
   background-color: #492710;
   color: white;
+  cursor: pointer;
 }
 .send-mail-from input {
   border: 1px solid #492710;
@@ -53,9 +71,23 @@
 .logo-socials ul {
   display: flex;
 }
+@media (max-width: 900px) {
+  .sub-footer {
+    flex-wrap: wrap;
+    padding: 2rem 1rem;
+    gap: 1.5rem;
+  }
+  .mail-form {
+    padding: 2rem;
+  }
+}
 @media (max-width: 500px) {
   .sub-footer {
     flex-wrap: wrap;
+  }
+  .copyright {
+    padding: 0.5rem 1rem;
+    text-align: center;
   }
   .extra-links {
     display: none;

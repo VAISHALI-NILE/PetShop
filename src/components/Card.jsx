@@ -1,32 +1,34 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import "./style/Card.css";
-import img from "../Images/Products/product1.png";
-import { useNavigate } from "react-router-dom";
+import "./style/Common.css";
+import ProductImage from "./common/ProductImage";
+import Price from "./common/Price";
 
 export const Card = ({ product }) => {
-  const navigate = useNavigate();
-  const handleShopNow = () => {
-    console.log(product);
-    navigate("/product-details", { state: product });
-  };
+  const to = `/product/${product._id}`;
+  const outOfStock = !product.isDemo && product.stock === 0;
 
   return (
-    <div className="card">
-      <div className="image-card">
-        <img
-          src={product.image}
-          style={{ width: "100%", height: "100%" }}
-          alt=""
-        />
-      </div>
+    <article className="card">
+      <Link to={to} className="image-card" tabIndex={-1} aria-hidden="true">
+        <ProductImage src={product.image} alt="" />
+      </Link>
       <div className="card-info">
-        <h2>{product.name}</h2>
-        <p className="price">{product.price}</p>
+        <h2>
+          <Link to={to} className="card-title">
+            {product.name}
+          </Link>
+        </h2>
+        <Price product={product} />
+        {outOfStock && <p className="card-stock">Out of stock</p>}
         <p className="dis">{product.description}</p>
-        <button className="card-btn" onClick={handleShopNow}>
+        <Link className="card-btn" to={to} aria-label={`Shop now: ${product.name}`}>
           Shop Now
-        </button>
+        </Link>
       </div>
-    </div>
+    </article>
   );
 };
+
+export default Card;

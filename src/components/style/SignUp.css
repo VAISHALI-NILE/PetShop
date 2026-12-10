@@ -3,6 +3,7 @@
   justify-content: center;
   align-items: center;
   height: 100vh;
+  min-height: 46rem;
 }
 .sign-up-img {
   height: 70%;
@@ -22,7 +23,7 @@
   padding: 3rem;
   padding-top: 5rem;
   width: 50%;
-  height: 50vh;
+  min-height: 50vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -42,8 +43,54 @@
   color: white;
   cursor: pointer;
 }
+.sign-up-form .form-error,
+.sign-up-form .form-success {
+  width: 80%;
+}
+.sign-up-form .field-error {
+  width: 80%;
+  margin-top: 0.2rem;
+}
 .sign-up-form a {
   margin-top: 1rem;
   text-decoration: none;
   color: rgb(91, 87, 87);
+}
+
+@media (max-width: 900px) {
+  .sign-up-form {
+    width: 75%;
+  }
+}
+@media (max-width: 500px) {
+  .sign-up {
+    padding: 2rem 1rem;
+    min-height: auto;
+  }
+  .sign-up-form {
+    width: 100%;
+    padding: 2rem 1rem;
+    box-sizing: border-box;
+  }
+  .sign-up-form input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .sign-up-form button {
+    width: 60%;
+    padding: 0.8rem;
+  }
+}
+@media (max-width: 900px) {
+  .sign-up {
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    padding: 2rem 1rem;
+  }
+  .sign-up-img {
+    height: 20rem;
+    margin-bottom: 0;
+    margin-top: 1rem;
+  }
 }
