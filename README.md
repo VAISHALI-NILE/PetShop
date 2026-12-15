@@ -4,7 +4,7 @@ React storefront for the Little Paws pet shop: browse and search pet products,
 add them to a cart, place pay-on-delivery orders and manage your account.
 
 - Live site: https://pet-shop-nine-tau.vercel.app/
-- Backend API: [PetShop-backend](https://github.com/VAISHALI-NILE/PetShop-backend) (Express + MongoDB, deployed on Render)
+- Backend API: [PetShop-backend](https://github.com/VAISHALI-NILE/PetShop-backend) (Express + PostgreSQL on a free [Neon](https://neon.tech) database, deployed on Render)
 
 ![Home page](docs/screenshots/desktop-home.jpg)
 

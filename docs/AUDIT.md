@@ -12,6 +12,10 @@ Playwright at 1440px, 768px and 375px).
   live Products page is empty and nobody can log in or sign up. This needs action in
   the MongoDB Atlas dashboard (resume the cluster / allow Render's IPs); it can't be
   fixed from code.
+- **Resolution:** the backend PR moves the API from MongoDB to PostgreSQL, so it can
+  run on a free Neon database. The API routes and responses are unchanged. Render only
+  needs `DATABASE_URL` and `JWT_SECRET` set; the tables and the catalogue are created
+  automatically on start-up. See the backend README.
 
 ## 1. Working features
 
