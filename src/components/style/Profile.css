@@ -63,3 +63,114 @@ table th {
   width: 100%;
   text-align: center;
 }
+
+.info-item {
+  line-height: 1.5;
+}
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 30rem;
+}
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.profile-field label {
+  color: #492710;
+}
+.profile-field input {
+  padding: 0.7rem;
+  border: 1px solid #492710;
+}
+.profile-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.profile-actions .edit-btn {
+  margin-top: 0;
+}
+.secondary-btn {
+  padding: 10px 20px;
+  background-color: transparent;
+  color: #492710;
+  border: 1px solid #492710;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.order-history a {
+  color: #492710;
+}
+.muted {
+  color: rgb(91, 87, 87);
+  font-size: 0.85rem;
+}
+.order-status {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 1rem;
+  background-color: #fff8f2;
+  border: 1px solid #b48362;
+  color: #492710;
+  font-size: 0.9rem;
+}
+.order-status.status-cancelled {
+  border-color: #999;
+  color: #666;
+}
+.order-status.status-delivered {
+  border-color: green;
+  color: green;
+}
+.cancel-order {
+  background: transparent;
+  border: 1px solid #492710;
+  color: #492710;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+}
+.cancel-order:hover {
+  background-color: #e4d5b8;
+}
+
+@media (max-width: 768px) {
+  .profile-page {
+    max-width: none;
+    padding: 0 1rem;
+  }
+  .user-info,
+  .order-history,
+  .account-settings {
+    padding: 20px 0;
+  }
+  .orders-table thead {
+    display: none;
+  }
+  .orders-table,
+  .orders-table tbody,
+  .orders-table tr,
+  .orders-table td {
+    display: block;
+  }
+  .orders-table tr {
+    border: 1px solid #ddd;
+    margin-bottom: 1rem;
+  }
+  .orders-table td {
+    border: none;
+    border-bottom: 1px solid #eee;
+  }
+  .orders-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: #492710;
+    font-weight: bold;
+    font-size: 0.85rem;
+  }
+  .orders-table td:empty {
+    display: none;
+  }
+}

@@ -1,22 +1,28 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import "./style/Login.css";
-import cat from "../Images/catimg2.png";
-import NavBar from "./NavBar";
-import Footer from "./Footer";
-import axios from "axios";
+import "./style/Common.css";
+import cat from "../Images/catimg2.webp";
+import { useAuth } from "../context/AuthContext";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function Login() {
-  const [formData, setFormData] = useState({
-    email: "",
-    password: "",
-  });
+  const [formData, setFormData] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const { login, isLoggedIn } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const from = location.state?.from;
+  const target = from ? `${from.pathname}${from.search || ""}` : "/";
+
+  if (isLoggedIn && !submitting) return <Navigate to={target} replace />;
 
   const handleChange = (event) => {
     const { name, value } = event.target;
     setFormData((prevData) => ({ ...prevData, [name]: value }));
+    setError("");
   };
 
   const handleLogin = async (event) => {
@@ -25,55 +31,67 @@ function Login() {
       setError("Please fill in both fields.");
       return;
     }
-
+    if (!EMAIL_RE.test(formData.email.trim())) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+    setSubmitting(true);
     try {
-      const res = await axios.post(
-        "http://localhost:5000/user/login",
-        formData
-      );
-      if (res.data.token) {
-        localStorage.setItem("token", res.data.token);
-        localStorage.setItem("userId", res.data.userId);
-        console.log(res);
-        navigate("/");
-      } else {
-        setError("Invalid credentials. Please try again.");
-      }
-    } catch (error) {
-      setError("Login failed. Please try again later.");
+      await login(formData.email.trim(), formData.password);
+      navigate(target, { replace: true, state: from?.state });
+    } catch (err) {
+      setError(err.message);
+      setSubmitting(false);
     }
   };
 
   return (
-    <>
-      <NavBar />
-      <div className="login">
-        <div className="login-container">
-          <form className="login-form" onSubmit={handleLogin}>
-            <h1>Login</h1>
-            {error && <p className="error">{error}</p>}{" "}
-            <input
-              type="email"
-              placeholder="Email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-            />
-            <input
-              type="password"
-              placeholder="Password"
-              name="password"
-              value={formData.password}
-              onChange={handleChange}
-            />
-            <button type="submit">Login</button>
-            <Link to="/sign-up">Don't have an Account? Sign up</Link>
-            <img className="login-img" src={cat} alt="Cat" />
-          </form>
-        </div>
+    <div className="login">
+      <div className="login-container">
+        <form className="login-form" onSubmit={handleLogin} noValidate>
+          <h1>Login</h1>
+          {location.state?.reason && !error && (
+            <p className="form-success">{location.state.reason}</p>
+          )}
+          {error && (
+            <p className="form-error" role="alert">
+              {error}
+            </p>
+          )}
+          <label htmlFor="login-email" className="visually-hidden">
+            Email
+          </label>
+          <input
+            id="login-email"
+            type="email"
+            placeholder="Email"
+            name="email"
+            autoComplete="email"
+            value={formData.email}
+            onChange={handleChange}
+          />
+          <label htmlFor="login-password" className="visually-hidden">
+            Password
+          </label>
+          <input
+            id="login-password"
+            type="password"
+            placeholder="Password"
+            name="password"
+            autoComplete="current-password"
+            value={formData.password}
+            onChange={handleChange}
+          />
+          <button type="submit" disabled={submitting}>
+            {submitting ? "Logging in…" : "Login"}
+          </button>
+          <Link to="/sign-up" state={location.state}>
+            Don't have an Account? Sign up
+          </Link>
+          <img className="login-img" src={cat} alt="" />
+        </form>
       </div>
-      <Footer />
-    </>
+    </div>
   );
 }
 

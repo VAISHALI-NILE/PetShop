@@ -2,7 +2,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  min-height: 100vh;
 }
 .login-img {
   width: 50%;
@@ -20,7 +20,7 @@
   padding: 3rem;
   padding-top: 5rem;
   width: 50%;
-  height: 50vh;
+  min-height: 50vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -40,8 +40,41 @@
   color: white;
   cursor: pointer;
 }
+.login-form .form-error,
+.login-form .form-success {
+  width: 80%;
+}
+.login-form .field-error {
+  width: 80%;
+  margin-top: 0.2rem;
+}
 .login-form a {
   margin-top: 1rem;
   text-decoration: none;
   color: rgb(91, 87, 87);
+}
+
+@media (max-width: 900px) {
+  .login-form {
+    width: 75%;
+  }
+}
+@media (max-width: 500px) {
+  .login {
+    padding: 2rem 1rem;
+    min-height: auto;
+  }
+  .login-form {
+    width: 100%;
+    padding: 2rem 1rem;
+    box-sizing: border-box;
+  }
+  .login-form input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .login-form button {
+    width: 60%;
+    padding: 0.8rem;
+  }
 }

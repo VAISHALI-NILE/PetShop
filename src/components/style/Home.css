@@ -1,9 +1,6 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 .home-top {
   background-color: #fff8f2;
-  height: 95vh;
+  min-height: 95vh;
   display: flex;
   justify-content: center;
 }
@@ -18,6 +15,9 @@
   color: #492710;
   font-size: 5rem;
   font-weight: 900;
+  text-align: center;
+  margin: 0;
+  padding: 0 1rem;
 }
 .btn {
   background-color: #492710;
@@ -34,17 +34,19 @@
   margin-top: 2rem;
   width: 100%;
   height: 60vh;
+  object-fit: contain;
 }
 
 /* Highlights */
 
 .highlights {
   padding: 4rem;
-  height: 90vh;
+  min-height: 90vh;
   color: #492710;
 }
 .products {
   display: flex;
+  flex-wrap: wrap;
   gap: 5rem;
   padding: 3rem;
 }
@@ -54,7 +56,7 @@
   margin-top: 3rem;
   color: #492710;
   padding: 4rem;
-  height: 90vh;
+  min-height: 90vh;
 }
 
 /* subscribe */
@@ -66,9 +68,16 @@
   padding: 5rem;
   gap: 2rem;
 }
-.subscribe div {
+.subscribe-form {
   display: flex;
   gap: 1rem;
+}
+.subscribe-success {
+  color: #492710;
+}
+/* Keep the original spacing until there is a message to show */
+.subscribe > p:empty {
+  margin-top: -2rem;
 }
 .subscribe input {
   height: 2rem;
@@ -86,6 +95,10 @@ hr {
 }
 .subscribe-heading {
   font-size: 2rem;
+  font-weight: normal;
+  color: inherit;
+  margin: 0;
+  text-align: center;
 }
 
 /* about */
@@ -95,7 +108,7 @@ hr {
   margin-top: 3rem;
   color: #492710;
   padding: 3rem 19rem;
-  height: 90vh;
+  min-height: 90vh;
   display: flex;
   gap: 2rem;
   align-items: center;
@@ -115,6 +128,43 @@ hr {
   height: 20rem;
 }
 
+/* Laptop / tablet: same design, scaled so nothing overflows */
+@media (max-width: 1280px) {
+  .products {
+    gap: 3rem;
+    justify-content: center;
+  }
+  .about {
+    padding: 3rem 8rem;
+  }
+}
+@media (max-width: 900px) {
+  .center-text .headline {
+    font-size: 3.5rem;
+  }
+  .paw-img {
+    height: 4rem;
+  }
+  .home-top {
+    min-height: auto;
+    padding-bottom: 3rem;
+  }
+  .home-top-img {
+    height: auto;
+  }
+  .highlights,
+  .updates {
+    padding: 3rem 1.5rem;
+    min-height: auto;
+  }
+  .products {
+    padding: 2rem 0;
+  }
+  .about {
+    padding: 3rem 3rem;
+    min-height: auto;
+  }
+}
 @media (max-width: 480px) {
   .about-img {
     gap: 1rem;
@@ -133,18 +183,28 @@ hr {
   }
   .products {
     flex-wrap: wrap;
+    gap: 2.5rem;
   }
   .highlights {
     height: fit-content;
+  }
+  .subscribe-heading {
+    font-size: 1.5rem;
   }
   .subscribe button {
     padding: 0rem 1rem 0rem 1rem;
   }
   .subscribe input {
     width: 12rem;
+    min-width: 0;
+    flex: 1;
+  }
+  .subscribe-form {
+    width: 100%;
+    justify-content: center;
   }
   .subscribe {
-    padding: 3rem;
+    padding: 3rem 1rem;
   }
   .updates {
     height: fit-content;
